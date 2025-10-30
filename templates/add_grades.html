@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto" style="max-width:600px;">
+  <div class="card-body">
+    <h4 class="card-title mb-3">Add Grades for {{ student.name }} ({{ student.roll_number }})</h4>
+    <form method="POST" action="{{ url_for('add_grades', roll_number=student.roll_number) }}" onsubmit="return validateGrades()">
+      <div class="mb-3">
+        <label class="form-label">Math</label>
+        <input name="math" type="number" min="0" max="100" class="form-control" placeholder="0-100">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Science</label>
+        <input name="science" type="number" min="0" max="100" class="form-control" placeholder="0-100">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">English</label>
+        <input name="english" type="number" min="0" max="100" class="form-control" placeholder="0-100">
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Save Grades</button>
+        <a class="btn btn-secondary" href="{{ url_for('view_student', roll_number=student.roll_number) }}">Back</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function validateGrades(){
+  for(const field of ['math','science','english']){
+    const v = document.forms[0][field].value;
+    if(v !== ''){
+      const n = parseFloat(v);
+      if(isNaN(n) || n < 0 || n > 100){ alert(field + ' must be 0–100'); return false; }
+    }
+  }
+  return true;
+}
+</script>
+{% endblock %}
+

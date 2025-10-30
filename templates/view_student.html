@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto" style="max-width:700px;">
+  <div class="card-body">
+    <h4 class="mb-1">{{ student.name }}</h4>
+    <small class="text-muted">Roll: {{ student.roll_number }}</small>
+    <hr>
+    {% if student.grades %}
+      <table class="table table-bordered">
+        <thead class="table-dark"><tr><th>Subject</th><th>Grade</th></tr></thead>
+        <tbody>
+          {% for subject, grade in student.grades.items() %}
+            <tr><td>{{ subject }}</td><td>{{ grade }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="fw-bold">Average: {{ '%.2f'|format(student.average()) }}</p>
+    {% else %}
+      <p class="text-muted">No grades yet.</p>
+    {% endif %}
+    <div class="d-flex gap-2">
+      <a class="btn btn-primary" href="{{ url_for('add_grades', roll_number=student.roll_number) }}">Add/Update Grades</a>
+      <a class="btn btn-secondary" href="{{ url_for('index') }}">Back</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
